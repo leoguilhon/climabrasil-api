@@ -1,0 +1,42 @@
+[
+  {
+    "codigo_ibge": "3304557",
+    "nome": "Rio de Janeiro",
+    "uf": "RJ",
+    "latitude": -22.9068,
+    "longitude": -43.1729,
+    "ativo": true
+  },
+  {
+    "codigo_ibge": "3550308",
+    "nome": "Sao Paulo",
+    "uf": "SP",
+    "latitude": -23.5505,
+    "longitude": -46.6333,
+    "ativo": true
+  },
+  {
+    "codigo_ibge": "5300108",
+    "nome": "Brasilia",
+    "uf": "DF",
+    "latitude": -15.7939,
+    "longitude": -47.8828,
+    "ativo": true
+  },
+  {
+    "codigo_ibge": "2927408",
+    "nome": "Salvador",
+    "uf": "BA",
+    "latitude": -12.9777,
+    "longitude": -38.5016,
+    "ativo": true
+  },
+  {
+    "codigo_ibge": "3106200",
+    "nome": "Belo Horizonte",
+    "uf": "MG",
+    "latitude": -19.9167,
+    "longitude": -43.9345,
+    "ativo": true
+  }
+]
