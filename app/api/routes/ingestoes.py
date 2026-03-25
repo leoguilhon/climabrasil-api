@@ -14,7 +14,7 @@ router = APIRouter(prefix="/ingestoes", tags=["Administracao"])
 
 @router.post("/executar", response_model=IngestionRunResponse)
 def run_ingestion(
-    dias: int = Query(default=7, ge=1, le=14),
+    dias: int = Query(default=7, ge=1, le=16),
     todos: bool = Query(
         default=False,
         description="Quando true, executa a ingestao para todos os municipios do Brasil.",

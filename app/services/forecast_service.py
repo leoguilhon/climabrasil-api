@@ -55,13 +55,18 @@ class ForecastService:
     def list_by_uf(self, uf: str, page: int, page_size: int):
         if len(uf) != 2:
             raise ValidationError("UF invalida. Informe a sigla com 2 caracteres.")
-        return self.forecast_repository.list_by_uf(uf=uf, page=page, page_size=page_size)
+        return self.forecast_repository.list_by_uf(
+            uf=uf,
+            page=page,
+            page_size=page_size,
+            days=self.settings.public_forecast_days_max,
+        )
 
     def _normalize_days(self, days: int) -> int:
         if days < 1:
             raise ValidationError("O parametro 'dias' deve ser maior que zero.")
-        if days > self.settings.ingestion_days_max:
+        if days > self.settings.public_forecast_days_max:
             raise ValidationError(
-                f"O parametro 'dias' nao pode ser maior que {self.settings.ingestion_days_max}."
+                f"O parametro 'dias' nao pode ser maior que {self.settings.public_forecast_days_max}."
             )
         return days

@@ -29,8 +29,9 @@ class Settings(BaseSettings):
     forecast_cleanup_hour: int = Field(default=4, alias="FORECAST_CLEANUP_HOUR")
     forecast_cleanup_minute: int = Field(default=0, alias="FORECAST_CLEANUP_MINUTE")
     forecast_retention_days: int = Field(default=0, alias="FORECAST_RETENTION_DAYS")
-    ingestion_days_default: int = Field(default=14, alias="INGESTION_DAYS_DEFAULT")
-    ingestion_days_max: int = Field(default=14, alias="INGESTION_DAYS_MAX")
+    ingestion_days_default: int = Field(default=16, alias="INGESTION_DAYS_DEFAULT")
+    ingestion_days_max: int = Field(default=16, alias="INGESTION_DAYS_MAX")
+    public_forecast_days_max: int = Field(default=14, alias="PUBLIC_FORECAST_DAYS_MAX")
     ingestion_retry_attempts: int = Field(default=3, alias="INGESTION_RETRY_ATTEMPTS")
     ingestion_retry_backoff_seconds: float = Field(default=1.0, alias="INGESTION_RETRY_BACKOFF_SECONDS")
     request_timeout_seconds: float = Field(default=20.0, alias="REQUEST_TIMEOUT_SECONDS")
@@ -62,6 +63,7 @@ class Settings(BaseSettings):
     @field_validator(
         "ingestion_days_default",
         "ingestion_days_max",
+        "public_forecast_days_max",
         "ingestion_retry_attempts",
     )
     @classmethod

@@ -2,6 +2,7 @@ from datetime import timedelta
 
 import pytest
 
+from app.core.config import get_settings
 from app.core.exceptions import ResourceNotFoundError, ValidationError
 from app.repositories.forecast_repository import ForecastRepository
 from app.repositories.municipio_repository import MunicipioRepository
@@ -90,3 +91,55 @@ def test_forecast_service_validates_days_against_business_limit(db_session) -> N
 
     with pytest.raises(ValidationError, match="nao pode ser maior que"):
         service.search_by_city(nome="Rio", uf=None, days=99)
+
+
+def test_forecast_service_uses_local_today_and_public_14_day_window(db_session, monkeypatch) -> None:
+    municipio = create_municipio(db_session, codigo_ibge="3304557", nome="Rio de Janeiro", uf="RJ")
+    run = create_forecast_run(db_session)
+    create_weather_code_legend(db_session, code=61, descricao="Chuva fraca")
+    monkeypatch.setenv("PUBLIC_FORECAST_DAYS_MAX", "14")
+    get_settings.cache_clear()
+    monkeypatch.setattr(
+        ForecastRepository,
+        "_get_local_today",
+        staticmethod(lambda: utc_now().date() + timedelta(days=1)),
+    )
+    create_forecast(
+        db_session,
+        municipio=municipio,
+        run=run,
+        forecast_date=utc_now().date(),
+        weather_code=61,
+    )
+    create_forecast(
+        db_session,
+        municipio=municipio,
+        run=run,
+        forecast_date=utc_now().date() + timedelta(days=1),
+        weather_code=61,
+    )
+    create_forecast(
+        db_session,
+        municipio=municipio,
+        run=run,
+        forecast_date=utc_now().date() + timedelta(days=14),
+        weather_code=61,
+    )
+    create_forecast(
+        db_session,
+        municipio=municipio,
+        run=run,
+        forecast_date=utc_now().date() + timedelta(days=15),
+        weather_code=61,
+    )
+    service = ForecastService(ForecastRepository(db_session), MunicipioRepository(db_session))
+
+    try:
+        records = service.get_forecast_by_ibge("3304557", days=14)
+    finally:
+        get_settings.cache_clear()
+
+    assert [record.forecast_date for record in records] == [
+        utc_now().date() + timedelta(days=1),
+        utc_now().date() + timedelta(days=14),
+    ]

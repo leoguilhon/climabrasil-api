@@ -28,7 +28,7 @@ router = APIRouter(prefix="/previsoes", tags=["Previsoes"])
 def get_forecast_by_city(
     nome: str = Query(..., min_length=2, description="Nome parcial da cidade.", examples=["Rio"]),
     uf: str | None = Query(default=None, min_length=2, max_length=2, description="Filtra por UF.", examples=["RJ"]),
-    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada.", examples=[7]),
+    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada. Maximo publico: 14 dias.", examples=[7]),
     service: ForecastService = Depends(get_forecast_service),
 ):
     return service.search_by_city(nome=nome, uf=uf, days=dias)
@@ -75,7 +75,7 @@ def get_forecast_by_uf(
 )
 def get_latest_forecast(
     codigo_ibge: str,
-    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada.", examples=[7]),
+    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada. Maximo publico: 14 dias.", examples=[7]),
     service: ForecastService = Depends(get_forecast_service),
 ):
     records = service.get_latest_by_ibge(codigo_ibge=codigo_ibge, days=dias)
@@ -104,7 +104,7 @@ def get_latest_forecast(
 )
 def get_forecast_by_ibge(
     codigo_ibge: str,
-    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada.", examples=[7]),
+    dias: int = Query(default=7, ge=1, le=14, description="Quantidade de dias desejada. Maximo publico: 14 dias.", examples=[7]),
     service: ForecastService = Depends(get_forecast_service),
 ):
     return service.get_forecast_by_ibge(codigo_ibge=codigo_ibge, days=dias)

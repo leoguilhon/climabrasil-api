@@ -59,6 +59,19 @@ Colunas mais importantes:
 - `municipios_inseridos`
 - `total_registros_salvos`
 
+### Historico das limpezas agendadas
+
+Tabela:
+
+- `scheduled_cleanup_histories`
+
+Uso:
+
+- auditar a limpeza diaria
+- verificar cutoff aplicado
+- confirmar se a execucao foi `completed` ou `skipped`
+- comparar candidatos a remocao vs registros realmente removidos
+
 ## Logs
 
 Eventos registrados:

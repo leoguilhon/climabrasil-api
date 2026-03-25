@@ -36,6 +36,12 @@ ClimaBrasil API foi pensada como uma API backend pronta para portfolio e demonst
 
 Esse desenho melhora previsibilidade para frontend, reduz dependencia direta de rede externa no momento da consulta e cria uma base realista para evolucao futura.
 
+Janela de previsao adotada hoje:
+
+- a ingestao busca ate 16 dias no provider como folga operacional
+- a API publica expoe no maximo 14 dias a partir da data local atual
+- se a ingestao trouxer um dia anterior por diferenca de virada de data do provider, esse dado nao entra na janela publica
+
 ## Problema Que o Projeto Resolve
 
 Consumir previsao do tempo diretamente de um provider externo em cada request da aplicacao costuma trazer problemas:
@@ -204,6 +210,12 @@ Cliente HTTP
 
 A API publica nao depende de chamadas em tempo real ao Open-Meteo. Ela consulta os dados persistidos localmente.
 
+Regra de disponibilidade publica:
+
+- a consulta publica sempre considera a data local configurada em `INGESTION_TIMEZONE`
+- o limite exposto ao cliente continua sendo de 14 dias
+- a ingestao pode persistir um buffer maior para evitar perda de cobertura na ponta da janela
+
 ## Modelo de Dados
 
 ### `municipios`
@@ -296,6 +308,21 @@ Campos relevantes:
 - `started_at`
 - `finished_at`
 
+### `scheduled_cleanup_histories`
+
+Tabela auxiliar para historico das limpezas agendadas.
+
+Campos relevantes:
+
+- `operation_status`
+- `retention_days`
+- `cutoff_date`
+- `registros_candidatos`
+- `registros_removidos`
+- `skipped`
+- `started_at`
+- `finished_at`
+
 ## Providers Climaticos e Abstracao
 
 O projeto usa uma abstracao simples e objetiva:
@@ -334,8 +361,9 @@ FORECAST_CLEANUP_ENABLED=true
 FORECAST_CLEANUP_HOUR=12
 FORECAST_CLEANUP_MINUTE=0
 FORECAST_RETENTION_DAYS=0
-INGESTION_DAYS_DEFAULT=14
-INGESTION_DAYS_MAX=14
+INGESTION_DAYS_DEFAULT=16
+INGESTION_DAYS_MAX=16
+PUBLIC_FORECAST_DAYS_MAX=14
 INGESTION_RETRY_ATTEMPTS=3
 INGESTION_RETRY_BACKOFF_SECONDS=1.0
 REQUEST_TIMEOUT_SECONDS=20
@@ -540,6 +568,12 @@ Response esperada:
 
 ### 3. Buscar previsao por municipio
 
+Observacao:
+
+- a ingestao interna usa ate 16 dias como buffer operacional
+- o maximo publico continua sendo 14 dias a partir da data local atual
+- exemplo: em `24/03/2026`, `dias=14` retorna previsoes de `24/03/2026` ate `06/04/2026`
+
 Request:
 
 ```bash
@@ -668,6 +702,7 @@ Observabilidade implementada na v1:
 - historico de falhas estruturadas por municipio
 - consulta administrativa de runs recentes e detalhe da run
 - historico auxiliar das execucoes diarias agendadas
+- historico das limpezas agendadas
 
 Status finais da run:
 

@@ -126,14 +126,14 @@ def test_get_forecast_by_city_groups_records_by_municipio(client, db_session) ->
         db_session,
         municipio=rio_janeiro,
         run=run,
-        forecast_date=utc_now().date() + timedelta(days=1),
+        forecast_date=utc_now().date(),
         weather_code=61,
     )
     create_forecast(
         db_session,
         municipio=rio_janeiro,
         run=run,
-        forecast_date=utc_now().date() + timedelta(days=2),
+        forecast_date=utc_now().date() + timedelta(days=1),
         weather_code=61,
     )
 

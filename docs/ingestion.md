@@ -28,6 +28,12 @@ Metadados persistidos na run:
 - `target_scope_value`
 - `total_municipios_alvo`
 
+Janela usada hoje:
+
+- a ingestao trabalha com ate 16 dias no provider
+- a API publica expoe no maximo 14 dias
+- esse buffer reduz o risco de a ponta publica perder cobertura quando o provider devolve um dia anterior na virada da madrugada
+
 ## Passo a Passo
 
 ```text
@@ -96,6 +102,8 @@ Historico auxiliar exclusivo das execucoes disparadas pelo scheduler diario.
 ## Provider Atual
 
 O provider atual e `OpenMeteoProvider`.
+
+De acordo com a documentacao oficial atual do Open-Meteo, o parametro `forecast_days` suporta ate 16 dias de previsao diaria.
 
 Dados diarios solicitados:
 
